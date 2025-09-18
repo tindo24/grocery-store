@@ -27,6 +27,9 @@ const inventory = [
  */
 function logNames(items) {
   // TODO: use `forEach`
+  items.forEach((groceryItem) => {
+    console.log(groceryItem.name);
+  });
 }
 
 /**
@@ -35,6 +38,10 @@ function logNames(items) {
  */
 function getUppercaseNames(items) {
   // TODO: use `map`
+  const upperCaseName = items.map((groceryItem) =>
+    groceryItem.name.toUpperCase()
+  );
+  return upperCaseName;
 }
 
 /**
@@ -44,6 +51,8 @@ function getUppercaseNames(items) {
  */
 function getItemById(items, id) {
   // TODO: use `find`
+  const retrieveId = items.find((groceryItem) => groceryItem.id === id);
+  return retrieveId;
 }
 
 /**
@@ -53,6 +62,11 @@ function getItemById(items, id) {
  */
 function getItemPriceByName(items, name) {
   // TODO: use a loop!
+  for (const item of items) {
+    if (item.name === name) {
+      return item.price;
+    }
+  }
 }
 
 /**
@@ -62,6 +76,10 @@ function getItemPriceByName(items, name) {
  */
 function getItemsByCategory(items, category) {
   // TODO: use `filter`
+  const results = items.filter(
+    (groceryItem) => groceryItem.category === category
+  );
+  console.log(results);
 }
 
 /**
@@ -70,6 +88,11 @@ function getItemsByCategory(items, category) {
  */
 function countItems(items) {
   // TODO: use `reduce`
+  const totalQuantity = items.reduce(
+    (totalQuantity, currentItem) => (totalQuantity += currentItem.quantity),
+    0
+  );
+  return totalQuantity;
 }
 
 /**
@@ -78,6 +101,12 @@ function countItems(items) {
  */
 function getTotalPrice(items) {
   // TODO: use `reduce`
+  const totalPrice = items.reduce(
+    (totalValue, currentItem) =>
+      totalValue + currentItem.quantity * currentItem.price,
+    0
+  );
+  return totalPrice;
 }
 
 // === READ BUT DO NOT CHANGE THE CODE BELOW ===
